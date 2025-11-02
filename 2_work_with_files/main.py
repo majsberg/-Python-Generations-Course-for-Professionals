@@ -6,13 +6,22 @@
 #     print(len(list_files))
 
 
-from zipfile import ZipFile
+# from zipfile import ZipFile
+#
+# with ZipFile("files/workbook.zip", "r") as zip:
+#     info = zip.infolist()
+#     size_before, size_after = 0, 0
+#     for each in info:
+#         size_before += each.file_size
+#         size_after += each.compress_size
+#     print(f"Объем исходных файлов: {size_before} байт(а)")
+#     print(f"Объем сжатых файлов: {size_after} байт(а)")
 
-with ZipFile("files/workbook.zip", "r") as zip:
-    info = zip.infolist()
-    size_before, size_after = 0, 0
-    for each in info:
-        size_before += each.file_size
-        size_after += each.compress_size
-    print(f"Объем исходных файлов: {size_before} байт(а)")
-    print(f"Объем сжатых файлов: {size_after} байт(а)")
+letters = list(map(chr, list(range(97, 123))))
+incoming_symbols = list(input())
+
+dictionary = {key: value for key, value in zip(letters, incoming_symbols)}
+
+trans = str.maketrans(dictionary)
+result = input().lower().translate(trans)
+print(result)
